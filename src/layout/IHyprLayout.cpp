@@ -31,6 +31,9 @@ void IHyprLayout::onWindowCreated(PHLWINDOW pWindow, eDirection direction) {
 
     pWindow->m_pseudoSize = pWindow->m_lastFloatingSize;
 
+    if (const auto PARENT = pWindow->parent(); PARENT)
+        pWindow->m_pinned = PARENT->m_pinned;       
+
     bool autoGrouped = IHyprLayout::onWindowCreatedAutoGroup(pWindow);
     if (autoGrouped)
         return;
